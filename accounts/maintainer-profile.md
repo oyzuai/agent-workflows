@@ -24,19 +24,19 @@ Any task and role can run on either provider, including coordination, implementa
 
 | Role | Claude | Codex |
 | --- | --- | --- |
-| Coordination: briefing, sequencing, relaying, checking merge state, verifying worker evidence, PR delivery | Sonnet (`sonnet`), high | GPT-6.1 Sol (`gpt-6.1-sol`), high |
-| Design-heavy implementation: new subsystems; security boundaries such as signing, trust, stores and locks; resolver logic; contract changes | Opus (`opus`), high | GPT-6.1 Sol (`gpt-6.1-sol`), high |
-| Clear-brief implementation: design settled, done is concrete | Sonnet (`sonnet`), high | GPT-6.1 Sol (`gpt-6.1-sol`), high |
+| Coordination: briefing, sequencing, relaying, checking merge state, verifying worker evidence, PR delivery | Sonnet (`sonnet`), high | GPT-6.2 Sol (`gpt-6.2-sol`), high |
+| Design-heavy implementation: new subsystems; security boundaries such as signing, trust, stores and locks; resolver logic; contract changes | Opus (`opus`), high | GPT-6.2 Sol (`gpt-6.2-sol`), high |
+| Clear-brief implementation: design settled, done is concrete | Sonnet (`sonnet`), high | GPT-6.2 Sol (`gpt-6.2-sol`), high |
 | Light work: mechanical edits, renames, doc link fixes, base merges, CI re-runs, gathering logs or PR state | Haiku (`haiku`), low where supported | GPT-6 Luna (`gpt-6-luna`), low |
-| First diff review of an implementation PR outside security, signing, trust, locks, resolvers and contracts | Sonnet (`sonnet`), high | GPT-6.1 Sol (`gpt-6.1-sol`), high |
-| Every review round on PRs touching security, signing, trust, locks, resolvers or contracts | Opus (`opus`), high | GPT-6.1 Sol (`gpt-6.1-sol`), high |
-| Later review rounds on small fixes outside security, locks, resolvers and contracts | Sonnet (`sonnet`), medium | GPT-6.1 Sol (`gpt-6.1-sol`), medium |
-| Investigations: CI root-causing, reproductions, perf measurements | Sonnet (`sonnet`), high; Opus (`opus`), high if stalled | GPT-6.1 Sol (`gpt-6.1-sol`), high |
-| Verification runs: executing a given test plan or real-flow proof on a named host (such as Windows tests on the desktop) and reporting exact results | Sonnet (`sonnet`), medium; investigation tier if a failure needs root-causing | GPT-6.1 Sol (`gpt-6.1-sol`), medium |
-| Design or security judgment referred by the coordinator | Opus (`opus`), high | GPT-6.1 Sol (`gpt-6.1-sol`), high |
+| First diff review of an implementation PR outside security, signing, trust, locks, resolvers and contracts | Sonnet (`sonnet`), high | GPT-6.2 Sol (`gpt-6.2-sol`), high |
+| Every review round on PRs touching security, signing, trust, locks, resolvers or contracts | Opus (`opus`), high | GPT-6.2 Sol (`gpt-6.2-sol`), high |
+| Later review rounds on small fixes outside security, locks, resolvers and contracts | Sonnet (`sonnet`), medium | GPT-6.2 Sol (`gpt-6.2-sol`), medium |
+| Investigations: CI root-causing, reproductions, perf measurements | Sonnet (`sonnet`), high; Opus (`opus`), high if stalled | GPT-6.2 Sol (`gpt-6.2-sol`), high |
+| Verification runs: executing a given test plan or real-flow proof on a named host (such as Windows tests on the desktop) and reporting exact results | Sonnet (`sonnet`), medium; investigation tier if a failure needs root-causing | GPT-6.2 Sol (`gpt-6.2-sol`), medium |
+| Design or security judgment referred by the coordinator | Opus (`opus`), high | GPT-6.2 Sol (`gpt-6.2-sol`), high |
 
 - Claude supplies the review in a separate pass, which keeps review cross-provider while Codex implements. Use Sonnet at high effort for routine PRs and Opus at high effort for security, signing, trust, locks, resolvers and contracts. An AI review is not PR approval, and reviews do not count toward the substantial-work allocation.
-- The coordinator hands design or security judgment calls to an Opus or GPT-6.1 Sol reviewer on the selected platform instead of deciding them alone.
+- The coordinator hands design or security judgment calls to an Opus or GPT-6.2 Sol reviewer on the selected platform instead of deciding them alone.
 - These current assignments supersede older routing instructions in project memories, handoffs, and task briefs while preserving direct user choices.
 - Light-work models (Haiku, Luna) never touch security or contracts.
 - Claude's Fable 5.1 (`claude-fable-5-1`) remains a last-resort escalation only after Opus has failed once on the same problem, or when explicitly requested; verify availability and preserve the no-purchase rule.
